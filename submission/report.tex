@@ -1,0 +1,688 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{cmap}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx,array,booktabs}
+\graphicspath{{figures/}}
+\usepackage{xcolor}
+\usepackage{needspace}
+\usepackage{caption}
+\captionsetup{labelsep=endash}
+\usepackage{listings}
+\usepackage[unicode,hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.2}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{gray!10},
+  frame=single, framerule=0pt, framesep=6pt,
+  breaklines=true, columns=fullflexible, keepspaces=true,
+  showstringspaces=false,
+  inputencoding=utf8, extendedchars=true,
+  literate={-}{{\char45}}1 {А}{{\char192}}1 {В}{{\char194}}1 {З}{{\char199}}1 {И}{{\char200}}1 {М}{{\char204}}1 {Н}{{\char205}}1 {О}{{\char206}}1 {П}{{\char207}}1 {С}{{\char209}}1 {Ц}{{\char214}}1 {Э}{{\char221}}1 {а}{{\char224}}1 {б}{{\char225}}1 {в}{{\char226}}1 {г}{{\char227}}1 {д}{{\char228}}1 {е}{{\char229}}1 {ж}{{\char230}}1 {з}{{\char231}}1 {и}{{\char232}}1 {й}{{\char233}}1 {к}{{\char234}}1 {л}{{\char235}}1 {м}{{\char236}}1 {н}{{\char237}}1 {о}{{\char238}}1 {п}{{\char239}}1 {р}{{\char240}}1 {с}{{\char241}}1 {т}{{\char242}}1 {у}{{\char243}}1 {ф}{{\char244}}1 {х}{{\char245}}1 {ц}{{\char246}}1 {ч}{{\char247}}1 {ш}{{\char248}}1 {щ}{{\char249}}1 {ъ}{{\char250}}1 {ы}{{\char251}}1 {ь}{{\char252}}1 {я}{{\char255}}1
+}
+\newcommand{\taskhead}[1]{\par\Needspace{5\baselineskip}\medskip\textbf{#1}\par\nopagebreak}
+\newcommand{\func}[1]{\texttt{#1}}
+
+\begin{document}
+
+\section{Тройные интегралы и замена координат}
+
+\subsection*{Параметры варианта}
+Параметры взяты из строки №3 приложения А.
+\begin{table}[h]
+\centering
+\caption{Параметры варианта №3}\label{tab:var}
+\begin{tabular}{c|ccc|c|cc}
+№ & $a$ & $b$ & $c$ & $\alpha$ & $R$ & $H$\\\hline
+3 & 2 & 3 & 1 & $\pi/3$ & 1 & 3
+\end{tabular}
+\end{table}
+
+\subsection*{Метод и обозначения}
+Для интеграла по прямоугольной области новых координат
+$[u_{\min},u_{\max}]\times[v_{\min},v_{\max}]\times[w_{\min},w_{\max}]$ используется
+формула средних прямоугольников
+\[
+I_n=h_1h_2h_3\sum_{i,j,k=0}^{n-1}g(u_i,v_j,w_k),\qquad
+h_1=\frac{u_{\max}-u_{\min}}{n},\ h_2=\frac{v_{\max}-v_{\min}}{n},\ h_3=\frac{w_{\max}-w_{\min}}{n},
+\]
+\[
+u_i=u_{\min}+(i+\tfrac12)h_1,\quad v_j=v_{\min}+(j+\tfrac12)h_2,\quad w_k=w_{\min}+(k+\tfrac12)h_3,
+\]
+где $g$ --- исходная подынтегральная функция, записанная через новые координаты
+и умноженная на модуль якобиана, $n$ --- число отрезков по каждой координате.
+Ошибки вычисляются до округления:
+\[
+\Delta_n=|I_n-I|,\qquad \delta_n=\frac{\Delta_n}{|I|},
+\]
+где $I$ --- аналитическое значение. Для графиков используется нормированный шаг
+$h=1/n$ (каждый интервал новых переменных приводится к $[0,1]$), поэтому одному
+значению $n$ соответствует $n^3$ ячеек.
+
+% ====================== 2.1 ======================
+\subsection{Поворот декартовых координат}
+\taskhead{Постановка}
+Найти
+\[
+I_{\text{п}}=\iiint_{\Omega_{\text{п}}}(x^2+y^2+z^2)\,dx\,dy\,dz,
+\]
+\[
+\Omega_{\text{п}}:\quad 0\leq x\cos\alpha+y\sin\alpha\leq a,\quad
+0\leq-x\sin\alpha+y\cos\alpha\leq b,\quad 0\leq z\leq c.
+\]
+Для варианта 3: $a=2$, $b=3$, $c=1$, $\alpha=\pi/3$, $\cos\alpha=\tfrac12$,
+$\sin\alpha=\tfrac{\sqrt3}{2}$. Область принимает вид
+\[
+0\leq\frac{x+\sqrt3\,y}{2}\leq2,\qquad 0\leq\frac{-\sqrt3\,x+y}{2}\leq3,\qquad 0\leq z\leq1.
+\]
+
+\taskhead{1. Изображения областей}
+Замена --- поворот вокруг оси $z$ на угол $\alpha=\pi/3$:
+\[
+u=x\cos\alpha+y\sin\alpha=\frac{x+\sqrt3\,y}{2},\quad
+v=-x\sin\alpha+y\cos\alpha=\frac{-\sqrt3\,x+y}{2},\quad w=z.
+\]
+Обратная замена:
+\[
+x=u\cos\alpha-v\sin\alpha=\frac{u}{2}-\frac{\sqrt3}{2}v,\qquad
+y=u\sin\alpha+v\cos\alpha=\frac{\sqrt3}{2}u+\frac{v}{2},\qquad z=w.
+\]
+Новая область --- прямоугольный параллелепипед $[0,2]\times[0,3]\times[0,1]$ в
+координатах $(u,v,w)$. Вершины основания исходной области в плоскости $xy$
+(образы точек $(u,v)=(0,0),(2,0),(2,3),(0,3)$):
+$(0,0)$, $(1,\sqrt3)\approx(1;1{,}732)$,
+$\bigl(1-\tfrac{3\sqrt3}{2},\ \sqrt3+\tfrac32\bigr)\approx(-1{,}598;\ 3{,}232)$,
+$\bigl(-\tfrac{3\sqrt3}{2},\ \tfrac32\bigr)\approx(-2{,}598;\ 1{,}5)$;
+высота по $z$ равна $1$.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{region_rot.pdf}
+\caption{Исходная область $\Omega_{\text{п}}$ и её образ в координатах $(u,v,w)$}
+\end{figure}
+
+\taskhead{2. Якобиан}
+Матрица частных производных обратной замены $(x,y,z)=\Psi(u,v,w)$:
+\[
+\frac{\partial(x,y,z)}{\partial(u,v,w)}=
+\begin{pmatrix}
+\cos\alpha&-\sin\alpha&0\\
+\sin\alpha&\cos\alpha&0\\
+0&0&1
+\end{pmatrix}
+=\begin{pmatrix}
+1/2&-\sqrt3/2&0\\
+\sqrt3/2&1/2&0\\
+0&0&1
+\end{pmatrix},
+\]
+\[
+J=\cos^2\alpha+\sin^2\alpha=\frac14+\frac34=1,\qquad |J|=1.
+\]
+Объём при повороте не меняется: $dx\,dy\,dz=du\,dv\,dw$.
+
+\taskhead{3. Преобразованная подынтегральная функция и повторный интеграл}
+\[
+x^2+y^2=\Bigl(\frac u2-\frac{\sqrt3}{2}v\Bigr)^2+\Bigl(\frac{\sqrt3}{2}u+\frac v2\Bigr)^2
+=\frac{u^2}{4}+\frac{3v^2}{4}+\frac{3u^2}{4}+\frac{v^2}{4}=u^2+v^2
+\]
+(смешанные слагаемые $\mp\tfrac{\sqrt3}{2}uv$ взаимно уничтожаются), поэтому
+$x^2+y^2+z^2=u^2+v^2+w^2$, и
+\[
+I_{\text{п}}=\int_0^{2}\!du\int_0^{3}\!dv\int_0^{1}(u^2+v^2+w^2)\cdot|J|\,dw,\qquad |J|=1.
+\]
+
+\taskhead{4. Аналитическое вычисление}
+Интегрируем последовательно по $w$, $v$, $u$:
+\[
+\int_0^1(u^2+v^2+w^2)\,dw=u^2+v^2+\frac13,
+\]
+\[
+\int_0^3\Bigl(u^2+v^2+\frac13\Bigr)dv=3u^2+\frac{3^3}{3}+\frac13\cdot3=3u^2+10,
+\]
+\[
+I_{\text{п}}=\int_0^2(3u^2+10)\,du=u^3\Big|_0^2+10u\Big|_0^2=8+20=28.
+\]
+
+\taskhead{5. Численное вычисление}
+Шаги сеток $h_1=a/n$, $h_2=b/n$, $h_3=c/n$ приведены в таблице~\ref{tab:rotsteps}.
+Вызов реализованной функции для $n=8$:
+\begin{lstlisting}[language=Python]
+I8, steps = midpoint_3d(g_rot, LIM_ROT, 8)   # LIM_ROT = [(0,2),(0,3),(0,1)]
+\end{lstlisting}
+\begin{table}[h]
+\centering
+\caption{Шаги сеток, задание 2.1}\label{tab:rotsteps}
+\begin{tabular}{c|ccc}
+$n$ & $h_1=2/n$ & $h_2=3/n$ & $h_3=1/n$\\\hline
+8 & 0.250000 & 0.375000 & 0.125000 \\
+16 & 0.125000 & 0.187500 & 0.062500 \\
+32 & 0.062500 & 0.093750 & 0.031250 \\
+64 & 0.031250 & 0.046875 & 0.015625 \\
+\end{tabular}
+\end{table}
+
+\taskhead{6. Проверка на объёме}
+Заменяем подынтегральную функцию на $1$ и сохраняем множитель якобиана:
+$V=\iiint |J|\,du\,dv\,dw$. Точное значение $V=abc=2\cdot3\cdot1=6$.
+\begin{table}[h]
+\centering
+\caption{Проверка объёма, задание 2.1 (точное значение $V=6$)}
+\begin{tabular}{c|c|c|c}
+$n$ & $V_n$ & $\Delta^{V}_n$ & $\delta^{V}_n$\\\hline
+8 & 6.000000000 & $0$ & $0$ \\
+16 & 6.000000000 & $0$ & $0$ \\
+32 & 6.000000000 & $0$ & $0$ \\
+64 & 6.000000000 & $0$ & $0$ \\
+\end{tabular}
+\end{table}
+Объём вычисляется точно уже на первой сетке (функция $1$ интегрируется формулой
+средних прямоугольников без погрешности), что подтверждает правильность шагов,
+узлов и множителя якобиана.
+
+\taskhead{7. Таблица ошибок, график и вывод}
+Аналитическое значение $I_{\text{п}}=28$.
+\begin{table}[h]
+\centering
+\small
+\caption{Метод средних прямоугольников, задание 2.1}
+\begin{tabular}{c|c|c|c|c|c}
+$n$ & $h=1/n$ & $I_n$ & $\Delta_n$ & $\delta_n$ & $\Delta_{n/2}/\Delta_n$\\\hline
+8 & 0.125000 & 27.890625000 & $1.093750\cdot10^{-1}$ & $3.906250\cdot10^{-3}$ & --- \\
+16 & 0.062500 & 27.972656250 & $2.734375\cdot10^{-2}$ & $9.765625\cdot10^{-4}$ & 4.0000 \\
+32 & 0.031250 & 27.993164062 & $6.835938\cdot10^{-3}$ & $2.441406\cdot10^{-4}$ & 4.0000 \\
+64 & 0.015625 & 27.998291016 & $1.708984\cdot10^{-3}$ & $6.103516\cdot10^{-5}$ & 4.0000 \\
+\end{tabular}
+\end{table}
+Относительные ошибки приведены в долях единицы. Ошибки вычислены по неокруглённым результатам.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{error_rot.pdf}
+\caption{Зависимость абсолютной ошибки от $h=1/n$, задание 2.1 (логарифмические оси)}
+\end{figure}
+
+\textbf{Вывод.} Численное значение подходит к $28$ снизу, при удвоении $n$
+ошибка уменьшается ровно в $4$ раза (последний столбец таблицы), то есть метод
+имеет второй порядок: $\Delta_n\propto h^2$ (график --- прямая с наклоном $2$ в
+логарифмических осях). Этот результат объясняется точно: формула средних прямоугольников
+для $\int_0^L x^2dx$ даёт $\frac{L^3}{3}-\frac{L h^2}{12}$, где $h=L/n$, а множители по
+остальным координатам считаются без погрешности. Суммируя три слагаемых,
+\[
+\Delta_n=\frac{abc\,(a^2+b^2+c^2)}{12\,n^2}=\frac{6\cdot14}{12\,n^2}=\frac{7}{n^2},
+\]
+например $\Delta_{8}=7/64=0{,}109375$, что совпадает с таблицей.
+
+% ====================== 2.2 ======================
+\clearpage
+\subsection{Цилиндрические координаты}
+\taskhead{Постановка}
+Найти
+\[
+I_{\text{ц}}=\iiint_{\Omega_{\text{ц}}}(1+x^2+y^2+z)\,dx\,dy\,dz,\qquad
+\Omega_{\text{ц}}=\{x^2+y^2\leq R^2,\ y\geq0,\ 0\leq z\leq H\}.
+\]
+Для варианта 3: $R=1$, $H=3$. Область --- половина сплошного цилиндра радиуса $1$ и высоты $3$,
+лежащая в полупространстве $y\geq0$.
+
+\taskhead{1. Изображение области}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.6\linewidth]{region_cyl.pdf}
+\caption{Половина цилиндра $\Omega_{\text{ц}}$ ($R=1$, $H=3$); плоскость $y=0$ --- граница среза}
+\end{figure}
+
+\taskhead{2. Замена координат, пределы и якобиан}
+Замена: $x=r\cos\theta$, $y=r\sin\theta$, $z=z$, где $r$ --- расстояние до оси $z$, $\theta$ ---
+угол в плоскости $xy$ от положительного направления оси $x$.
+Пределы:
+\begin{itemize}
+\item $x^2+y^2=r^2\leq R^2=1\ \Rightarrow\ 0\leq r\leq1$;
+\item $y=r\sin\theta\geq0$ при $r>0$ даёт $\sin\theta\geq0$, то есть $0\leq\theta\leq\pi$;
+\item $0\leq z\leq H=3$.
+\end{itemize}
+Область новых координат --- $[0,1]\times[0,\pi]\times[0,3]$. Якобиан:
+\[
+J=\det\begin{pmatrix}
+\cos\theta&-r\sin\theta&0\\
+\sin\theta&r\cos\theta&0\\
+0&0&1
+\end{pmatrix}=r\cos^2\theta+r\sin^2\theta=r,\qquad |J|=r\ \ (r\geq0).
+\]
+Следовательно, $dx\,dy\,dz=r\,dr\,d\theta\,dz$.
+
+\taskhead{3. Повторный интеграл}
+С учётом $x^2+y^2=r^2$ функция для квадратуры
+$g(r,\theta,z)=(1+r^2+z)\,r$, и
+\[
+I_{\text{ц}}=\int_0^{\pi}\!d\theta\int_0^{1}\!dr\int_0^{3}(1+r^2+z)\,r\,dz.
+\]
+
+\taskhead{4. Аналитическое вычисление}
+\[
+\int_0^3(1+r^2+z)\,r\,dz=r\Bigl[(1+r^2)z+\frac{z^2}{2}\Bigr]_0^3
+=r\Bigl(3+3r^2+\frac92\Bigr)=\frac{15}{2}\,r+3r^3,
+\]
+\[
+\int_0^1\Bigl(\frac{15}{2}\,r+3r^3\Bigr)dr=\frac{15}{4}+\frac34=\frac92,
+\qquad
+I_{\text{ц}}=\int_0^{\pi}\frac92\,d\theta=\frac{9\pi}{2}\approx14{,}137166941.
+\]
+
+\taskhead{5. Численное вычисление}
+Шаги: $h_r=R/n=1/n$, $h_\theta=\pi/n$, $h_z=H/n=3/n$; значения функции $g$ берутся в центрах ячеек.
+\begin{lstlisting}[language=Python]
+I8, steps = midpoint_3d(g_cyl, LIM_CYL, 8)   # LIM_CYL = [(0,1),(0,pi),(0,3)]
+\end{lstlisting}
+\begin{table}[h]
+\centering
+\caption{Шаги сеток, задание 2.2}
+\begin{tabular}{c|ccc}
+$n$ & $h_r=1/n$ & $h_\theta=\pi/n$ & $h_z=3/n$\\\hline
+8 & 0.125000 & 0.392699 & 0.375000 \\
+16 & 0.062500 & 0.196350 & 0.187500 \\
+32 & 0.031250 & 0.098175 & 0.093750 \\
+64 & 0.015625 & 0.049087 & 0.046875 \\
+\end{tabular}
+\end{table}
+
+\taskhead{6. Проверка на объёме}
+Исходная функция заменяется на $1$; в новых координатах интегрируется якобиан $r$, а не $1$:
+\[
+V=\int_0^{\pi}\!d\theta\int_0^{1}\!r\,dr\int_0^{3}dz=\pi\cdot\frac12\cdot3=\frac{3\pi}{2}=\frac{\pi R^2H}{2}\approx4{,}712388980.
+\]
+\begin{table}[h]
+\centering
+\caption{Проверка объёма, задание 2.2 (точное значение $V=3\pi/2$)}
+\begin{tabular}{c|c|c|c}
+$n$ & $V_n$ & $\Delta^{V}_n$ & $\delta^{V}_n$\\\hline
+8 & 4.712388980 & $0$ & $0$ \\
+16 & 4.712388980 & $0$ & $0$ \\
+32 & 4.712388980 & $0$ & $0$ \\
+64 & 4.712388980 & $0$ & $0$ \\
+\end{tabular}
+\end{table}
+Объём получается точно: подынтегральная функция $r$ линейна по $r$, а формула средних прямоугольников
+интегрирует линейные функции без погрешности. Точное значение объёма не означает,
+что основной интеграл вычислен точно: функции в этих задачах различаются.
+
+\taskhead{7. Таблица ошибок, график и вывод}
+Аналитическое значение $I_{\text{ц}}=9\pi/2\approx14{,}137166941$.
+\begin{table}[h]
+\centering
+\small
+\caption{Метод средних прямоугольников, задание 2.2}
+\begin{tabular}{c|c|c|c|c|c}
+$n$ & $h=1/n$ & $I_n$ & $\Delta_n$ & $\delta_n$ & $\Delta_{n/2}/\Delta_n$\\\hline
+8 & 0.125000 & 14.118759172 & $1.840777\cdot10^{-2}$ & $1.302083\cdot10^{-3}$ & --- \\
+16 & 0.062500 & 14.132564999 & $4.601942\cdot10^{-3}$ & $3.255208\cdot10^{-4}$ & 4.0000 \\
+32 & 0.031250 & 14.136016456 & $1.150486\cdot10^{-3}$ & $8.138021\cdot10^{-5}$ & 4.0000 \\
+64 & 0.015625 & 14.136879320 & $2.876214\cdot10^{-4}$ & $2.034505\cdot10^{-5}$ & 4.0000 \\
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{error_cyl.pdf}
+\caption{Зависимость абсолютной ошибки от $h=1/n$, задание 2.2 (логарифмические оси)}
+\end{figure}
+
+\textbf{Вывод.} Ошибка уменьшается в $4$ раза при удвоении $n$ --- второй порядок точности.
+Здесь это видно явно. Функция $g=r+r^3+zr$ нелинейна только по $r$ (слагаемое $r^3$),
+остальное считается точно. Для $r^3$ имеем $\sum_{i=0}^{n-1}\bigl(i+\tfrac12\bigr)^3=\tfrac{n^2(2n^2-1)}{8}$, откуда
+сумма средних прямоугольников равна $\tfrac{R^4}{4}-\tfrac{R^4}{8n^2}$, и
+\[
+I_n=\pi\Bigl(\frac{15}{4}+3\Bigl(\frac14-\frac{1}{8n^2}\Bigr)\Bigr)=\frac{9\pi}{2}-\frac{3\pi}{8n^2},\qquad
+\Delta_n=\frac{3\pi}{8n^2},\quad \delta_n=\frac{1}{12n^2}.
+\]
+Например, $\Delta_8=3\pi/512\approx0{,}018408$ и $\delta_8=1/768\approx0{,}001302$, как в таблице.
+
+% ====================== 2.3 ======================
+\clearpage
+\subsection{Сферические координаты}
+\taskhead{Постановка}
+Найти
+\[
+I_{\text{с}}=\iiint_{\Omega_{\text{с}}}z^2\,dx\,dy\,dz,\qquad
+\Omega_{\text{с}}=\{x^2+y^2+z^2\leq R^2,\ z\geq0\}.
+\]
+Для варианта 3: $R=1$. Область --- верхняя половина шара единичного радиуса с центром в начале координат.
+
+\taskhead{1. Изображение области}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.6\linewidth]{region_sph.pdf}
+\caption{Полушар $\Omega_{\text{с}}$ ($R=1$); плоскость $z=0$ --- основание}
+\end{figure}
+
+\taskhead{2. Замена координат, пределы и якобиан}
+В сферических координатах $r$ --- расстояние до начала координат, $\theta$ --- угол вокруг оси $z$,
+$\varphi$ --- угол между радиус-вектором и положительным направлением оси $z$:
+\[
+x=r\sin\varphi\cos\theta,\qquad y=r\sin\varphi\sin\theta,\qquad z=r\cos\varphi.
+\]
+Пределы: $0\leq r\leq R=1$; $0\leq\theta\leq2\pi$ (полный оборот);
+условие $z=r\cos\varphi\geq0$ даёт $\cos\varphi\geq0$, то есть $0\leq\varphi\leq\pi/2$.
+Область новых координат в порядке $(r,\theta,\varphi)$: $[0,1]\times[0,2\pi]\times[0,\pi/2]$.
+
+Матрица частных производных и определитель (разложение по третьей строке):
+\[
+\frac{\partial(x,y,z)}{\partial(r,\theta,\varphi)}=
+\begin{pmatrix}
+\sin\varphi\cos\theta&-r\sin\varphi\sin\theta&r\cos\varphi\cos\theta\\
+\sin\varphi\sin\theta&r\sin\varphi\cos\theta&r\cos\varphi\sin\theta\\
+\cos\varphi&0&-r\sin\varphi
+\end{pmatrix},
+\]
+\[
+\begin{aligned}
+J&=\cos\varphi\cdot\bigl(-r^2\sin\varphi\cos\varphi\bigr)-r\sin\varphi\cdot\bigl(r\sin^2\varphi\bigr)\\
+&=-r^2\sin\varphi\,(\cos^2\varphi+\sin^2\varphi)=-r^2\sin\varphi.
+\end{aligned}
+\]
+Здесь использованы миноры
+\[
+\begin{aligned}
+\begin{vmatrix}-r\sin\varphi\sin\theta&r\cos\varphi\cos\theta\\ r\sin\varphi\cos\theta&r\cos\varphi\sin\theta\end{vmatrix}&=-r^2\sin\varphi\cos\varphi,\\[6pt]
+\begin{vmatrix}\sin\varphi\cos\theta&-r\sin\varphi\sin\theta\\ \sin\varphi\sin\theta&r\sin\varphi\cos\theta\end{vmatrix}&=r\sin^2\varphi.
+\end{aligned}
+\]
+На $\varphi\in[0,\pi/2]$ имеем $\sin\varphi\geq0$, поэтому $|J|=r^2\sin\varphi$ и
+$dx\,dy\,dz=r^2\sin\varphi\,dr\,d\theta\,d\varphi$.
+
+\taskhead{3. Повторный интеграл}
+Подстановка $z^2=r^2\cos^2\varphi$ и множителя $|J|$ даёт функцию для квадратуры
+$g(r,\theta,\varphi)=r^4\cos^2\varphi\sin\varphi$ (не зависит от $\theta$):
+\[
+I_{\text{с}}=\int_0^{1}\!dr\int_0^{2\pi}\!d\theta\int_0^{\pi/2}r^4\cos^2\varphi\sin\varphi\,d\varphi.
+\]
+
+\taskhead{4. Аналитическое вычисление}
+Переменные разделяются:
+\[
+\begin{aligned}
+I_{\text{с}}&=\Bigl(\int_0^1r^4dr\Bigr)\Bigl(\int_0^{2\pi}d\theta\Bigr)\Bigl(\int_0^{\pi/2}\cos^2\varphi\sin\varphi\,d\varphi\Bigr)\\
+&=\frac15\cdot2\pi\cdot\Bigl[-\frac{\cos^3\varphi}{3}\Bigr]_0^{\pi/2}
+=\frac15\cdot2\pi\cdot\frac13=\frac{2\pi}{15}\approx0{,}418879020.
+\end{aligned}
+\]
+
+\taskhead{5. Численное вычисление}
+Шаги: $h_r=R/n=1/n$, $h_\theta=2\pi/n$, $h_\varphi=\pi/(2n)$.
+\begin{lstlisting}[language=Python]
+I8, steps = midpoint_3d(g_sph, LIM_SPH, 8)   # LIM_SPH = [(0,1),(0,2*pi),(0,pi/2)]
+\end{lstlisting}
+\begin{table}[h]
+\centering
+\caption{Шаги сеток, задание 2.3}
+\begin{tabular}{c|ccc}
+$n$ & $h_r=1/n$ & $h_\theta=2\pi/n$ & $h_\varphi=\pi/(2n)$\\\hline
+8 & 0.125000 & 0.785398 & 0.196350 \\
+16 & 0.062500 & 0.392699 & 0.098175 \\
+32 & 0.031250 & 0.196350 & 0.049087 \\
+64 & 0.015625 & 0.098175 & 0.024544 \\
+\end{tabular}
+\end{table}
+
+\taskhead{6. Проверка на объёме}
+Исходная функция заменяется на $1$; в новых координатах интегрируется $r^2\sin\varphi$:
+\[
+V=\int_0^1r^2dr\cdot\int_0^{2\pi}d\theta\cdot\int_0^{\pi/2}\sin\varphi\,d\varphi=\frac13\cdot2\pi\cdot1=\frac{2\pi}{3}=\frac{2\pi R^3}{3}\approx2{,}094395102.
+\]
+\begin{table}[h]
+\centering
+\caption{Проверка объёма, задание 2.3 (точное значение $V=2\pi/3$)}
+\begin{tabular}{c|c|c|c}
+$n$ & $V_n$ & $\Delta^{V}_n$ & $\delta^{V}_n$\\\hline
+8 & 2.089568898 & $4.826204\cdot10^{-3}$ & $2.304343\cdot10^{-3}$ \\
+16 & 2.093190309 & $1.204794\cdot10^{-3}$ & $5.752466\cdot10^{-4}$ \\
+32 & 2.094094014 & $3.010887\cdot10^{-4}$ & $1.437593\cdot10^{-4}$ \\
+64 & 2.094319837 & $7.526532\cdot10^{-5}$ & $3.593655\cdot10^{-5}$ \\
+\end{tabular}
+\end{table}
+В отличие от предыдущих заданий, объём на сетках вычисляется приближённо, так как $r^2$ и $\sin\varphi$ нелинейны;
+ошибка объёма также убывает как $h^2$.
+
+\taskhead{7. Таблица ошибок, график и вывод}
+Аналитическое значение $I_{\text{с}}=2\pi/15\approx0{,}418879020$.
+\begin{table}[h]
+\centering
+\small
+\caption{Метод средних прямоугольников, задание 2.3}
+\begin{tabular}{c|c|c|c|c|c}
+$n$ & $h=1/n$ & $I_n$ & $\Delta_n$ & $\delta_n$ & $\Delta_{n/2}/\Delta_n$\\\hline
+8 & 0.125000 & 0.415448029 & $3.430992\cdot10^{-3}$ & $8.190890\cdot10^{-3}$ & --- \\
+16 & 0.062500 & 0.418020424 & $8.585965\cdot10^{-4}$ & $2.049748\cdot10^{-3}$ & 3.9960 \\
+32 & 0.031250 & 0.418664318 & $2.147021\cdot10^{-4}$ & $5.125635\cdot10^{-4}$ & 3.9990 \\
+64 & 0.015625 & 0.418825342 & $5.367884\cdot10^{-5}$ & $1.281488\cdot10^{-4}$ & 3.9998 \\
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{error_sph.pdf}
+\caption{Зависимость абсолютной ошибки от $h=1/n$, задание 2.3 (логарифмические оси)}
+\end{figure}
+
+\textbf{Вывод.} Численное значение приближается к $2\pi/15$ снизу; отношение ошибок
+на соседних сетках стремится к $4$ (значения $3{,}996$, $3{,}999$, $3{,}9998$), то есть порядок точности
+равен двум. Нормированный шаг $h=1/n$ не смешивает линейные ($r$) и угловые ($\theta$, $\varphi$) шаги.
+Интегрирование по $\theta$ выполняется без погрешности (функция от $\theta$ не зависит), поэтому
+погрешность определяется только нелинейностью по $r$ и $\varphi$.
+
+% ---------------- Проверка реализации ----------------
+\clearpage
+\section*{Проверка реализации}
+Готовые автоматические тесты условием не предусмотрены; проверка выполняется запуском
+\texttt{python experiments.py} и сравнением с аналитическими значениями (сетка $n=64$).
+\begin{center}
+\small
+\begin{tabular}{p{1.3cm}|p{3.6cm}|p{4.6cm}|p{5.6cm}}
+Задача & Команда запуска & Проверяемая величина & Результат проверки\\\hline
+2.1 & \texttt{python experiments.py} & $I_{\text{п}}$ при $n=64$ против $28$ & $\Delta_{64}=$ $1.708984\cdot10^{-3}$, совпадает с $7/64^2$\\\hline
+2.1 & \texttt{python experiments.py} & объём $V_n$ против $abc=6$ & расхождение $0$ на всех сетках\\\hline
+2.2 & \texttt{python experiments.py} & $I_{\text{ц}}$ при $n=64$ против $9\pi/2$ & $\Delta_{64}=$ $2.876214\cdot10^{-4}$, совпадает с $3\pi/(8\cdot64^2)$\\\hline
+2.2 & \texttt{python experiments.py} & объём $V_n$ против $3\pi/2$ & расхождение $0$ на всех сетках (интегрируется линейная функция)\\\hline
+2.3 & \texttt{python experiments.py} & $I_{\text{с}}$ при $n=64$ против $2\pi/15$ & $\Delta_{64}=$ $5.367884\cdot10^{-5}$, отношение ошибок $\to4$\\\hline
+2.3 & \texttt{python experiments.py} & объём $V_n$ против $2\pi/3$ & $\Delta^V_{64}=$ $7.526532\cdot10^{-5}$, убывает как $h^2$\\
+\end{tabular}
+\end{center}
+
+% ---------------- Заключение ----------------
+\section*{Заключение}
+Для варианта 3 получены аналитические значения: $I_{\text{п}}=28$, $I_{\text{ц}}=\tfrac{9\pi}{2}$,
+$I_{\text{с}}=\tfrac{2\pi}{15}$. Якобианы замен вычислены определителями матриц частных производных:
+$|J|=1$ для поворота, $r$ для цилиндрических и $r^2\sin\varphi$ для сферических координат; объёмы
+областей, вычисленные теми же квадратурами, сопоставлены с геометрическими формулами. Самостоятельно
+реализованная трёхмерная формула средних прямоугольников на сетках $n=8,16,32,64$ даёт значения, сходящиеся
+к аналитическим; во всех трёх заданиях ошибка пропорциональна $h^2$ (при удвоении $n$ уменьшается в $4$ раза).
+Для заданий 2.1 и 2.2 зависимость ошибки выведена в явном виде
+($7/n^2$ и $3\pi/(8n^2)$ соответственно) и совпадает с расчётом; для задания 2.3 точный вид ошибки не выводился,
+второй порядок подтверждён только численным экспериментом. Все выводы относятся к рассмотренным
+подынтегральным функциям и выбранным сеткам.
+
+% ---------------- Приложение ----------------
+\clearpage
+\section*{Приложение. Исходный код}
+\subsection*{solution.py}
+\begin{lstlisting}[language=Python]
+"""Вычислительные функции для раздела 2 (вариант 3): тройные интегралы и замена координат."""
+import numpy as np
+
+# Параметры варианта 3 (приложение А)
+A, B, C = 2.0, 3.0, 1.0       # размеры области для поворота
+ALPHA = np.pi / 3             # угол поворота
+R, H = 1.0, 3.0               # радиус и высота цилиндра; радиус шара = R
+
+
+def midpoint_3d(g, limits, n):
+    """Метод средних прямоугольников в 3D.
+    g(u, v, w) -- функция (уже умноженная на |якобиан|),
+    limits = [(u_min, u_max), (v_min, v_max), (w_min, w_max)],
+    n -- число отрезков по каждой координате.
+    Возвращает (I_n, (h1, h2, h3))."""
+    steps, nodes = [], []
+    for lo, hi in limits:
+        h = (hi - lo) / n
+        steps.append(h)
+        nodes.append(lo + (np.arange(n) + 0.5) * h)   # центры ячеек
+    U, V, W = np.meshgrid(*nodes, indexing="ij")
+    return steps[0] * steps[1] * steps[2] * np.sum(g(U, V, W)), tuple(steps)
+
+
+# ---------- 2.1. Поворот декартовых осей ----------
+def rot_xyz(u, v, w, alpha=ALPHA):
+    """Обратная замена: (u, v, w) -> (x, y, z)."""
+    return (u * np.cos(alpha) - v * np.sin(alpha),
+            u * np.sin(alpha) + v * np.cos(alpha),
+            w)
+
+def g_rot(u, v, w):
+    x, y, z = rot_xyz(u, v, w)
+    return (x**2 + y**2 + z**2) * 1.0        # |J| = 1
+
+def g_rot_vol(u, v, w):
+    return np.ones_like(u) * 1.0             # 1 * |J|
+
+LIM_ROT = [(0, A), (0, B), (0, C)]
+
+
+# ---------- 2.2. Цилиндрические координаты ----------
+def g_cyl(r, th, z):
+    x, y = r * np.cos(th), r * np.sin(th)
+    return (1 + x**2 + y**2 + z) * r         # |J| = r
+
+def g_cyl_vol(r, th, z):
+    return r                                 # объем: интегрируется только якобиан
+
+LIM_CYL = [(0, R), (0, np.pi), (0, H)]
+
+
+# ---------- 2.3. Сферические координаты (порядок r, theta, phi) ----------
+def g_sph(r, th, ph):
+    z = r * np.cos(ph)
+    return z**2 * r**2 * np.sin(ph)          # |J| = r^2 sin(phi)
+
+def g_sph_vol(r, th, ph):
+    return r**2 * np.sin(ph)
+
+LIM_SPH = [(0, R), (0, 2 * np.pi), (0, np.pi / 2)]
+\end{lstlisting}
+\subsection*{experiments.py}
+\begin{lstlisting}[language=Python]
+"""Эксперименты раздела 2 (вариант 3). Запуск: python experiments.py"""
+import json, platform, sys
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+from solution import *
+
+NS = [8, 16, 32, 64]
+TASKS = {
+    "rot": dict(g=g_rot, gv=g_rot_vol, lim=LIM_ROT, I=28.0, V=A * B * C),
+    "cyl": dict(g=g_cyl, gv=g_cyl_vol, lim=LIM_CYL, I=4.5 * np.pi, V=np.pi * R**2 * H / 2),
+    "sph": dict(g=g_sph, gv=g_sph_vol, lim=LIM_SPH, I=2 * np.pi * R**5 / 15, V=2 * np.pi * R**3 / 3),
+}
+
+res = {}
+for name, T in TASKS.items():
+    rows = []
+    for n in NS:
+        In, steps = midpoint_3d(T["g"], T["lim"], n)
+        Vn, _ = midpoint_3d(T["gv"], T["lim"], n)
+        d = abs(In - T["I"])
+        rows.append(dict(n=n, h=1.0 / n, steps=steps, I=In, abs=d, rel=d / abs(T["I"]),
+                         V=Vn, Vabs=abs(Vn - T["V"])))
+    res[name] = dict(exact=T["I"], V=T["V"], rows=rows)
+    print(name, "exact I =", T["I"], " V =", T["V"])
+    for r_ in rows:
+        print("  n=%2d  I_n=%.9f  abs=%.6e  rel=%.6e  V_n=%.9f  dV=%.2e" %
+              (r_["n"], r_["I"], r_["abs"], r_["rel"], r_["V"], r_["Vabs"]))
+json.dump(res, open("results.json", "w"), indent=1)
+
+# ---------- графики ошибок ----------
+titles = {"rot": "Поворот осей", "cyl": "Цилиндрические координаты", "sph": "Сферические координаты"}
+for name in TASKS:
+    h = np.array([r_["h"] for r_ in res[name]["rows"]])
+    e = np.array([r_["abs"] for r_ in res[name]["rows"]])
+    mask = e > 0
+    fig, ax = plt.subplots(figsize=(6.4, 3.8), layout="constrained")
+    ax.loglog(h[mask], e[mask], "o-", label=r"$\Delta_n=|I_n-I|$")
+    ax.loglog(h[mask], e[mask][0] * (h[mask] / h[mask][0])**2, "--", color="gray", label=r"$\propto h^2$")
+    ax.set_xlabel(r"$h=1/n$"); ax.set_ylabel(r"$\Delta_n$")
+    ax.set_title(titles[name]); ax.grid(True, which="both", alpha=0.35); ax.legend()
+    fig.savefig("figures/error_%s.pdf" % name); plt.close(fig)
+
+# ---------- изображения областей ----------
+def box_faces(p):
+    """6 граней параллелепипеда по 8 вершинам (нижний уровень 0-3, верхний 4-7)."""
+    idx = [(0,1,2,3),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]
+    return [[p[i] for i in f] for f in idx]
+
+def style(ax, lims, xl, yl, zl):
+    ax.set_xlabel(xl); ax.set_ylabel(yl); ax.set_zlabel(zl)
+    ax.set_xlim(*lims[0]); ax.set_ylim(*lims[1]); ax.set_zlim(*lims[2])
+    ax.set_box_aspect([l[1] - l[0] for l in lims])
+
+# 2.1
+fig = plt.figure(figsize=(10, 4.4), layout="constrained")
+c, s = np.cos(ALPHA), np.sin(ALPHA)
+base_uv = [(0, 0), (A, 0), (A, B), (0, B)]
+base_xy = [(u*c - v*s, u*s + v*c) for u, v in base_uv]
+P = [(x, y, 0) for x, y in base_xy] + [(x, y, C) for x, y in base_xy]
+ax = fig.add_subplot(1, 2, 1, projection="3d")
+ax.add_collection3d(Poly3DCollection(box_faces(P), facecolor="tab:blue", edgecolor="k", alpha=0.35))
+xs = [p[0] for p in P]; ys = [p[1] for p in P]
+style(ax, [(min(xs) - .3, max(xs) + .3), (-.3, max(ys) + .3), (0, 3.2)], "$x$", "$y$", "$z$")
+ax.set_title("Исходная область $(x,y,z)$, $\\alpha=\\pi/3$")
+ax = fig.add_subplot(1, 2, 2, projection="3d")
+Q = [(0,0,0),(A,0,0),(A,B,0),(0,B,0),(0,0,C),(A,0,C),(A,B,C),(0,B,C)]
+ax.add_collection3d(Poly3DCollection(box_faces(Q), facecolor="tab:orange", edgecolor="k", alpha=0.35))
+style(ax, [(0, 3.2), (0, 3.2), (0, 3.2)], "$u$", "$v$", "$w$")
+ax.set_title("Новая область $(u,v,w)$: $[0,2]\\times[0,3]\\times[0,1]$")
+fig.savefig("figures/region_rot.pdf"); plt.close(fig)
+
+# 2.2
+fig = plt.figure(figsize=(5.8, 4.6), layout="constrained")
+ax = fig.add_subplot(111, projection="3d")
+th, z = np.meshgrid(np.linspace(0, np.pi, 60), np.linspace(0, H, 2))
+ax.plot_surface(R*np.cos(th), R*np.sin(th), z, alpha=0.4, color="tab:blue")
+for zz in (0, H):
+    t = np.linspace(0, np.pi, 60)
+    ax.plot_surface(np.outer(np.linspace(0, 1, 2), R*np.cos(t)), np.outer(np.linspace(0, 1, 2), R*np.sin(t)),
+                    np.full((2, 60), zz), alpha=0.4, color="tab:blue")
+ax.plot_surface(np.array([[-R, R], [-R, R]]), np.zeros((2, 2)), np.array([[0, 0], [H, H]]), alpha=0.35, color="tab:red")
+ax.text(0, 0, H + 0.2, "$H=3$", ha="center"); ax.text(R*.9, 0, -0.35, "$R=1$")
+ax.text(0, -0.1, H/2, "$y=0$", color="tab:red")
+style(ax, [(-1.2, 1.2), (-0.2, 1.2), (0, 3.4)], "$x$", "$y$", "$z$")
+ax.set_title("Половина цилиндра $y\\geq0$")
+fig.savefig("figures/region_cyl.pdf"); plt.close(fig)
+
+# 2.3
+fig = plt.figure(figsize=(5.8, 4.6), layout="constrained")
+ax = fig.add_subplot(111, projection="3d")
+ph, th = np.meshgrid(np.linspace(0, np.pi/2, 40), np.linspace(0, 2*np.pi, 80))
+ax.plot_surface(R*np.sin(ph)*np.cos(th), R*np.sin(ph)*np.sin(th), R*np.cos(ph), alpha=0.4, color="tab:blue")
+rr, tt = np.meshgrid(np.linspace(0, R, 2), np.linspace(0, 2*np.pi, 80))
+ax.plot_surface(rr*np.cos(tt), rr*np.sin(tt), np.zeros_like(rr), alpha=0.4, color="tab:red")
+ax.plot([0, R], [0, 0], [0, 0], "k-"); ax.text(R/2, 0.05, 0.05, "$R=1$")
+ax.text(0.5, 0.5, 0, "$z=0$", color="tab:red")
+style(ax, [(-1.2, 1.2), (-1.2, 1.2), (0, 1.2)], "$x$", "$y$", "$z$")
+ax.set_title("Верхний полушар $z\\geq0$")
+fig.savefig("figures/region_sph.pdf"); plt.close(fig)
+
+with open("versions.txt", "w") as f:
+    f.write("Python %s\nNumPy %s\nMatplotlib %s\n%s\n" % (sys.version.split()[0], np.__version__, matplotlib.__version__, platform.platform()))
+print(open("versions.txt").read())
+\end{lstlisting}
+
+\end{document}
